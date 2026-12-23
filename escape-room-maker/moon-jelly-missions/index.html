@@ -137,7 +137,29 @@ html.hc{--violet:#1a0838;--deep:#120428}html.hc .studio .pn{background:#1f0a45;b
 .host.port .pl{padding-top:calc(var(--u)*14)}
 .port.many .strips{overflow:hidden;grid-auto-rows:minmax(0,1fr);gap:calc(var(--u)*1.3)}.port.many .strip{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;padding:calc(var(--u)*.4) calc(var(--u)*1) calc(var(--u)*.5) calc(var(--u)*2.2);gap:0 calc(var(--u)*1)}.port.many .strip .tn{grid-row:1;grid-column:1;height:calc(var(--u)*6);font-size:calc(var(--u)*3.4)}.port.many .gap{grid-row:1;grid-column:2;min-height:0;height:100%}.port.many .strip .lk{grid-row:1;grid-column:3;height:100%}.port.many .strip .tc{grid-row:2;grid-column:1/-1;font-size:calc(var(--u)*2.7);line-height:1.1;min-height:calc(var(--u)*6)}
 @media (max-width:480px){.mid .mh .seg .sg svg{display:none}.mid .mh .seg .sg .ic{display:none}}
-</style></head><body><div id="app"></div><noscript>Moon Jelly Missions needs JavaScript. Please switch it on.</noscript><script>(()=>{'use strict';
+</style></head><body><div id="app"></div><noscript>Moon Jelly Missions needs JavaScript. Please switch it on.</noscript><script id="demo-edition">
+(function(){
+  var GO='https://trumpifyshopify-ctrl.github.io/demos/go/escape-room-maker/';
+  function card(name){
+    var old=document.getElementById('demoEditionCard'); if(old) old.remove();
+    var d=document.createElement('div'); d.id='demoEditionCard'; d.setAttribute('role','status');
+    d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;box-sizing:border-box;width:min(560px,calc(100vw - 24px));padding:18px 20px;border-radius:14px;background:#11151f;color:#f4f6fb;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 18px 60px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.16);text-align:left';
+    var h=document.createElement('div'); h.textContent='This page is a public demo'; h.style.cssText='font-weight:700;font-size:17px;margin:0 0 4px';
+    var p=document.createElement('div'); p.textContent=(name?'\u201C'+name+'\u201D was made, but saving':'Saving')+' files is switched off here. The app you build with the prompt saves everything to your own computer.'; p.style.cssText='margin:0 0 14px;color:#cfd6e6';
+    var r=document.createElement('div'); r.style.cssText='display:flex;gap:10px;flex-wrap:wrap';
+    var a=document.createElement('a'); a.href=GO; a.target='_blank'; a.rel='noopener'; a.textContent='Get the prompt on PromptBase'; a.style.cssText='display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#ffd166;color:#1a1405;font-weight:700;text-decoration:none';
+    var b=document.createElement('button'); b.type='button'; b.textContent='Keep looking around'; b.style.cssText='min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#f4f6fb;font:inherit;cursor:pointer';
+    b.addEventListener('click',function(e){e.stopPropagation();d.remove();}); r.appendChild(a); r.appendChild(b); d.appendChild(h); d.appendChild(p); d.appendChild(r); document.body.appendChild(d);
+  }
+  function blocked(el){ return el && el.tagName==='A' && el.hasAttribute('download') && !/\.json$/i.test(el.getAttribute('download')||''); }
+  var click=HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click=function(){ if(blocked(this)){ card(this.getAttribute('download')); return; } return click.call(this); };
+  var disp=EventTarget.prototype.dispatchEvent;
+  EventTarget.prototype.dispatchEvent=function(ev){ if(ev && ev.type==='click' && blocked(this)){ card(this.getAttribute('download')); return true; } return disp.call(this,ev); };
+  document.addEventListener('click',function(e){ var a=e.target&&e.target.closest?e.target.closest('a[download]'):null; if(blocked(a)){ e.preventDefault(); e.stopPropagation(); card(a.getAttribute('download')); } },true);
+})();
+</script>
+<script>(()=>{'use strict';
 /* small shared tools: seeds, colour, paths */
 const TAU = Math.PI * 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
 const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, easeOut = t => 1 - Math.pow(1 - t, 3);
