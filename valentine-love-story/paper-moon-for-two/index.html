@@ -2124,7 +2124,7 @@ async function main(){document.documentElement.classList.add('js');const o=embed
  try{const m=matchMedia('(prefers-reduced-motion: reduce)');const f=()=>{app.calm=m.matches;if(!app.demo)rebuildAll();};if(m.addEventListener)m.addEventListener('change',f);}catch(e){}
  const leave=()=>{if(saveT&&!app.demo)saveNow();};document.addEventListener('visibilitychange',()=>{sndHide(document.hidden);if(document.hidden)leave();else{wake();loop();}});window.addEventListener('pagehide',leave);
  for(const n of['dragover','drop'])window.addEventListener(n,e=>e.preventDefault());
- setTimeout(selfTest,900);}
+ if(/selftest/.test(location.hash))setTimeout(selfTest,900);}
 main().catch(e=>{try{const c=$('#cover');if(c)c.classList.remove('off');document.documentElement.classList.remove('js');}catch(_){}window.console&&console.error(e);});
 })();
 </script>

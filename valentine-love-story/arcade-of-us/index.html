@@ -2376,7 +2376,7 @@ function probe(R){let t='';try{const c=$('#cover');t=c?c.textContent:''}catch(e)
 async function boot(){document.documentElement.classList.add('js');let R=null;try{const o=JSON.parse($('#data').textContent);if(o.record){const p=openPack(o);R=p.R;p.pics.forEach((v,k)=>Pics.src.set(k,v))}}catch(e){Err.note(e)}R=R||freshRecord();App.gift=R.kind==='gift';if(window.name==='aou-probe'){probe(R);return}
  await KV.open();if(!App.gift){const last=await KV.get('last');const d=await Draft.read(typeof last==='string'?last:R.id);if(d){R=d.R;R.kind='workshop';d.pics.forEach((v,k)=>Pics.src.set(k,v))}}
  App.R=R;document.body.classList.toggle('gift',App.gift);if('scrollRestoration'in history)try{history.scrollRestoration='manual'}catch(e){}controls();Stage.init();window.scrollTo(0,0);Page.build();App.words();requestAnimationFrame(t=>Stage.tick(t));
- const t0=now(),wait=()=>{const s=Page.stops[0];if(s&&Stage.cache.has(Stage.keyOf(s))||now()-t0>4000){const c=$('#cover');Page.track();if(c){c.classList.add('off');setTimeout(()=>c.remove(),600)}App.ready=true;Demo.prep&&Demo.prep();Test.run()}else setTimeout(wait,40)};wait()}
+ const t0=now(),wait=()=>{const s=Page.stops[0];if(s&&Stage.cache.has(Stage.keyOf(s))||now()-t0>4000){const c=$('#cover');Page.track();if(c){c.classList.add('off');setTimeout(()=>c.remove(),600)}App.ready=true;Demo.prep&&Demo.prep();if(/selftest/.test(location.hash))Test.run()}else setTimeout(wait,40)};wait()}
 boot().catch(e=>{Err.note(e);const c=$('#cover');if(c)c.remove()});
 })();
 </script>

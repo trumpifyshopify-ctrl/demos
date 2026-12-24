@@ -2019,7 +2019,7 @@ async function boot(){D.documentElement.classList.add('js');V.t0=now();V.boot=1;
  viewEvents();const gen=layoutGen();await slices(gen);V.view.classList.toggle('wide',V.SW/V.SH>1.22);V.story.scrollTop=0;lockScroll();
  // the first picture and the envelope, then the curtain opens
  const p=V.parts[0];for(;;){const t=now();let more=true;while(more&&now()-t<11){if(!V.job)V.job=nextJob();if(!V.job||(!V.job.p||V.job.p!==p)){more=false;break;}if(V.job.g.next().done)V.job=null;}if(!more)break;await breath();}
- V.last=now();V.dirty=1;V.boot=0;V.scroll=0;drawPart(p,LIVE_T,0);const c=$i('cover');c.classList.add('off');setTimeout(()=>c.remove(),450);V.tBoot=round(now()-V.t0);V.raf=requestAnimationFrame(frame);SELF.arm();}
+ V.last=now();V.dirty=1;V.boot=0;V.scroll=0;drawPart(p,LIVE_T,0);const c=$i('cover');c.classList.add('off');setTimeout(()=>c.remove(),450);V.tBoot=round(now()-V.t0);V.raf=requestAnimationFrame(frame);if(/selftest/.test(location.hash))SELF.arm();}
 boot();
 })();
 </script></body></html>
